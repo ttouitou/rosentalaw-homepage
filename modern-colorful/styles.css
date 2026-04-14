@@ -1,0 +1,908 @@
+:root {
+  --bg: #f5f7fb;
+  --surface: rgba(255, 255, 255, 0.82);
+  --surface-strong: #ffffff;
+  --ink: #13233f;
+  --ink-soft: #5b687c;
+  --line: rgba(19, 35, 63, 0.08);
+  --blue: #3a66ff;
+  --teal: #19b4b1;
+  --coral: #ff7f6e;
+  --purple: #7452ff;
+  --sand: #f4e7cf;
+  --navy: #101b38;
+  --shadow: 0 24px 70px rgba(17, 30, 59, 0.12);
+  --radius: 28px;
+  --radius-sm: 18px;
+  --container: 1200px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Heebo", system-ui, sans-serif;
+  background:
+    radial-gradient(circle at top right, rgba(58, 102, 255, 0.12), transparent 34%),
+    radial-gradient(circle at top left, rgba(25, 180, 177, 0.11), transparent 26%),
+    linear-gradient(180deg, #f7fbff, #f4f7fb 42%, #f9fbff);
+  color: var(--ink);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+img,
+iframe {
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.bg-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.28;
+  z-index: -1;
+}
+
+.orb-1 {
+  width: 280px;
+  height: 280px;
+  top: 90px;
+  right: -70px;
+  background: var(--blue);
+}
+
+.orb-2 {
+  width: 320px;
+  height: 320px;
+  top: 520px;
+  left: -120px;
+  background: var(--teal);
+}
+
+.orb-3 {
+  width: 240px;
+  height: 240px;
+  bottom: 80px;
+  right: 18%;
+  background: var(--coral);
+}
+
+.container {
+  width: min(var(--container), calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.topbar {
+  background: rgba(16, 27, 56, 0.96);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.95rem;
+}
+
+.topbar-inner,
+.header-inner,
+.hero-layout,
+.intro-band,
+.services-layout,
+.notary-layout,
+.about-layout,
+.contact-layout,
+.footer-inner,
+.cta-box {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.topbar-inner {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 0.8rem 0;
+}
+
+.topbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.topbar-actions {
+  justify-content: flex-start;
+}
+
+.separator {
+  width: 1px;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.header-inner {
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  padding: 1rem 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.brand-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  background: linear-gradient(135deg, var(--purple), var(--blue), var(--teal));
+  box-shadow: 0 18px 32px rgba(58, 102, 255, 0.28);
+}
+
+.brand-copy {
+  display: grid;
+}
+
+.brand-copy strong {
+  font-size: 1.06rem;
+}
+
+.brand-copy span {
+  color: var(--ink-soft);
+  font-size: 0.96rem;
+}
+
+.main-nav {
+  display: flex;
+  justify-content: center;
+  gap: 1.4rem;
+  flex-wrap: wrap;
+  font-weight: 600;
+}
+
+.main-nav a {
+  position: relative;
+}
+
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -6px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--teal), var(--blue), var(--coral));
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.22s ease;
+  border-radius: 99px;
+}
+
+.main-nav a:hover::after,
+.main-nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.menu-toggle {
+  display: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 28px;
+  height: 2px;
+  margin: 6px 0;
+  background: var(--ink);
+}
+
+.hero {
+  position: relative;
+  padding: 3rem 0 4rem;
+}
+
+.hero-layout {
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  min-height: calc(100vh - 118px);
+}
+
+.eyebrow,
+.section-kicker {
+  margin: 0 0 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--blue);
+}
+
+.section-kicker.light,
+.section-gradient p,
+.section-gradient h2 {
+  color: #fff;
+}
+
+.hero h1,
+.section-heading h2,
+.intro-band h2,
+.notary-layout h2,
+.about-card h2,
+.cta-box h2,
+.contact-card h2 {
+  margin: 0;
+  line-height: 1.08;
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 6vw, 5.4rem);
+}
+
+.hero-text {
+  max-width: 62ch;
+  font-size: 1.12rem;
+  color: var(--ink-soft);
+  margin: 1.25rem 0 1.6rem;
+}
+
+.hero-pills,
+.hero-actions,
+.cta-actions,
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.hero-pills span,
+.chips span {
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 10px 24px rgba(25, 41, 80, 0.08);
+  font-weight: 700;
+}
+
+.hero-actions {
+  margin: 1.6rem 0 1.8rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 0 1.4rem;
+  border-radius: 999px;
+  font-weight: 800;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  color: #fff;
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  box-shadow: 0 16px 28px rgba(58, 102, 255, 0.24);
+}
+
+.btn-secondary {
+  border: 1px solid rgba(19, 35, 63, 0.1);
+  background: rgba(255, 255, 255, 0.84);
+  color: var(--ink);
+}
+
+.btn-white {
+  background: #fff;
+  color: var(--navy);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.on-dark {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.hero-trust-grid,
+.advantage-grid,
+.services-grid,
+.journey-grid,
+.testimonials-grid {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.hero-trust-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.trust-chip,
+.advantage-card,
+.service-card,
+.journey-step,
+.notary-card,
+.about-card,
+.stats-panel,
+.testimonial-card,
+.contact-card,
+.contact-form,
+.map-frame,
+.cta-box,
+.intro-band {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.trust-chip,
+.advantage-card,
+.service-card,
+.journey-step,
+.notary-card,
+.about-card,
+.stats-panel,
+.contact-card,
+.contact-form,
+.map-frame,
+.intro-band {
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+}
+
+.trust-chip {
+  padding: 1rem 1rem 1.05rem;
+}
+
+.trust-chip strong {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.trust-chip span,
+.section-heading p,
+.intro-band p,
+.advantage-card p,
+.service-card p,
+.journey-step p,
+.about-card p,
+.contact-card p,
+.testimonial-card p,
+.cta-box p {
+  color: var(--ink-soft);
+}
+
+.hero-visual {
+  position: relative;
+}
+
+.portrait-shell {
+  position: relative;
+  min-height: 700px;
+}
+
+.portrait-backdrop {
+  position: absolute;
+  inset: 55px 0 70px 80px;
+  border-radius: 42px;
+  background:
+    linear-gradient(160deg, rgba(58, 102, 255, 0.2), rgba(25, 180, 177, 0.18) 40%, rgba(255, 127, 110, 0.16)),
+    rgba(255, 255, 255, 0.46);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(14px);
+}
+
+.portrait-image {
+  position: absolute;
+  inset-inline-end: 32px;
+  bottom: 0;
+  width: min(100%, 580px);
+  z-index: 2;
+  object-fit: contain;
+  filter: drop-shadow(0 28px 38px rgba(18, 36, 68, 0.22));
+}
+
+.floating-card {
+  position: absolute;
+  z-index: 3;
+  padding: 1.2rem 1.25rem;
+  background: rgba(255, 255, 255, 0.83);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 20px 40px rgba(18, 36, 68, 0.14);
+}
+
+.floating-card-main {
+  top: 70px;
+  left: 0;
+  max-width: 310px;
+  border-radius: 28px;
+}
+
+.floating-card-main .tag {
+  display: inline-block;
+  margin-bottom: 0.7rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(58, 102, 255, 0.1);
+  color: var(--blue);
+  font-weight: 800;
+}
+
+.floating-card-main h2 {
+  font-size: 1.4rem;
+  line-height: 1.2;
+  margin: 0 0 0.6rem;
+}
+
+.floating-card-main p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.floating-card-stat {
+  right: 16px;
+  bottom: 38px;
+  border-radius: 24px;
+  text-align: center;
+  min-width: 160px;
+}
+
+.floating-card-stat strong {
+  display: block;
+  font-size: 2rem;
+  color: var(--purple);
+}
+
+.section {
+  padding: 5.4rem 0;
+}
+
+.section-soft {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.46), rgba(255, 255, 255, 0.12));
+}
+
+.section-dark {
+  background: linear-gradient(135deg, #101b38, #17254c 60%, #241f57);
+  color: #fff;
+}
+
+.section-gradient {
+  background: linear-gradient(135deg, #3a66ff, #19b4b1 58%, #6d5cff 100%);
+  color: #fff;
+}
+
+.section-intro {
+  padding-top: 0;
+}
+
+.intro-band {
+  grid-template-columns: 1fr 1fr;
+  padding: 1.6rem 1.8rem;
+  margin-top: -1rem;
+}
+
+.section-heading {
+  max-width: 760px;
+  margin-bottom: 2rem;
+}
+
+.section-heading.centered {
+  text-align: center;
+  margin-inline: auto;
+}
+
+.advantage-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.advantage-card,
+.service-card,
+.journey-step,
+.notary-card,
+.about-card,
+.stats-panel,
+.contact-card,
+.contact-form,
+.testimonial-card {
+  padding: 1.45rem;
+}
+
+.icon-pill {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  margin-bottom: 1rem;
+  font-weight: 900;
+  color: #fff;
+}
+
+.icon-pill.teal { background: linear-gradient(135deg, #19b4b1, #4ad7cb); }
+.icon-pill.blue { background: linear-gradient(135deg, #3a66ff, #7d8fff); }
+.icon-pill.coral { background: linear-gradient(135deg, #ff7f6e, #ffab7d); }
+.icon-pill.purple { background: linear-gradient(135deg, #7452ff, #a18cff); }
+
+.services-layout {
+  grid-template-columns: 0.95fr 1.05fr;
+  align-items: start;
+}
+
+.services-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.service-card {
+  min-height: 210px;
+}
+
+.service-card h3,
+.advantage-card h3,
+.journey-step h3,
+.notary-card h3,
+.contact-card h3 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.service-card.aqua { background: linear-gradient(180deg, rgba(25,180,177,0.14), rgba(255,255,255,0.92)); }
+.service-card.coral { background: linear-gradient(180deg, rgba(255,127,110,0.16), rgba(255,255,255,0.92)); }
+.service-card.blue { background: linear-gradient(180deg, rgba(58,102,255,0.15), rgba(255,255,255,0.92)); }
+.service-card.sand { background: linear-gradient(180deg, rgba(244,231,207,0.76), rgba(255,255,255,0.96)); }
+.service-card.purple { background: linear-gradient(180deg, rgba(116,82,255,0.14), rgba(255,255,255,0.92)); }
+.service-card.navy { background: linear-gradient(180deg, rgba(16,27,56,0.92), rgba(38,53,95,0.88)); color: #fff; }
+.service-card.navy p { color: rgba(255,255,255,0.8); }
+
+.journey-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.journey-step {
+  position: relative;
+}
+
+.step-no {
+  display: inline-flex;
+  width: 54px;
+  height: 54px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), var(--teal));
+  color: #fff;
+  font-weight: 900;
+  margin-bottom: 1rem;
+}
+
+.notary-layout,
+.about-layout,
+.contact-layout,
+.footer-inner,
+.cta-box {
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+
+.notary-card {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.notary-card h3 {
+  font-size: 1.45rem;
+}
+
+.notary-card .chips span {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  box-shadow: none;
+}
+
+.stats-panel {
+  display: grid;
+  gap: 1rem;
+}
+
+.stats-panel div {
+  padding: 1rem 1.1rem;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.stats-panel strong {
+  display: block;
+  font-size: 1.5rem;
+  margin-bottom: 0.2rem;
+}
+
+.testimonials-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.testimonial-card {
+  margin: 0;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+}
+
+.testimonial-card p,
+.testimonial-card footer {
+  color: #fff;
+}
+
+.cta-section {
+  padding-top: 0;
+}
+
+.cta-box {
+  padding: 1.8rem;
+  background: linear-gradient(135deg, rgba(16,27,56,0.94), rgba(45,44,110,0.92));
+  color: #fff;
+}
+
+.contact-layout {
+  align-items: stretch;
+}
+
+.contact-list,
+.footer-contact,
+.footer-nav,
+.form-map-stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.contact-list strong,
+.footer-contact span,
+.footer-contact a {
+  display: block;
+}
+
+.contact-form label {
+  display: grid;
+  gap: 0.45rem;
+  font-weight: 600;
+}
+
+.contact-form {
+  display: grid;
+  gap: 1rem;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid rgba(19, 35, 63, 0.12);
+  border-radius: 18px;
+  padding: 0.95rem 1rem;
+  font: inherit;
+  background: rgba(255, 255, 255, 0.88);
+}
+
+input:focus,
+textarea:focus {
+  outline: 2px solid rgba(58, 102, 255, 0.18);
+  border-color: var(--blue);
+}
+
+.map-frame {
+  overflow: hidden;
+  min-height: 320px;
+}
+
+.map-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  border: 0;
+}
+
+.site-footer {
+  background: #0c1530;
+  color: rgba(255, 255, 255, 0.86);
+  padding-top: 3rem;
+}
+
+.footer-inner {
+  align-items: start;
+  padding-bottom: 2rem;
+}
+
+.footer-nav a + a,
+.footer-contact a + a,
+.footer-contact span {
+  margin-top: 0.35rem;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 1rem;
+  text-align: center;
+}
+
+.mobile-cta {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 1000;
+  display: none;
+  grid-template-columns: 1fr 1fr;
+  background: linear-gradient(90deg, rgba(16,27,56,0.98), rgba(58,102,255,0.96));
+  backdrop-filter: blur(12px);
+}
+
+.mobile-cta a {
+  color: #fff;
+  text-align: center;
+  padding: 0.95rem 1rem;
+  font-weight: 800;
+}
+
+.mobile-cta a + a {
+  border-inline-start: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
+
+@media (max-width: 1150px) {
+  .hero-layout,
+  .services-layout,
+  .notary-layout,
+  .about-layout,
+  .contact-layout,
+  .footer-inner,
+  .cta-box,
+  .intro-band {
+    grid-template-columns: 1fr;
+  }
+
+  .advantage-grid,
+  .journey-grid,
+  .testimonials-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero-trust-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .portrait-shell {
+    min-height: 620px;
+  }
+}
+
+@media (max-width: 820px) {
+  .topbar {
+    display: none;
+  }
+
+  .header-inner {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+  }
+
+  .menu-toggle {
+    display: inline-block;
+  }
+
+  .main-nav {
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: var(--shadow);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .main-nav.open {
+    display: flex;
+  }
+
+  .hero {
+    padding: 2rem 0 3.4rem;
+  }
+
+  .hero-layout {
+    min-height: auto;
+  }
+
+  .portrait-shell {
+    min-height: 520px;
+  }
+
+  .portrait-backdrop {
+    inset: 24px 0 46px 0;
+  }
+
+  .portrait-image {
+    inset-inline-end: 0;
+    width: min(100%, 460px);
+  }
+
+  .floating-card-main {
+    position: relative;
+    top: auto;
+    left: auto;
+    margin-bottom: 1rem;
+    max-width: none;
+  }
+
+  .floating-card-stat {
+    right: auto;
+    left: 0;
+    bottom: 18px;
+  }
+
+  .advantage-grid,
+  .services-grid,
+  .journey-grid,
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 4.2rem 0;
+  }
+
+  .mobile-cta {
+    display: grid;
+  }
+
+  body {
+    padding-bottom: 58px;
+  }
+}

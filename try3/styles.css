@@ -1,0 +1,152 @@
+:root {
+  --bg: #f7f4ee;
+  --surface: #ffffff;
+  --surface-soft: #fbfaf7;
+  --navy: #0f1b2c;
+  --navy-2: #192b45;
+  --ink: #172535;
+  --ink-soft: #5d6977;
+  --gold: #b99661;
+  --gold-deep: #9b7845;
+  --line: rgba(23, 37, 53, 0.1);
+  --shadow: 0 18px 45px rgba(15, 27, 44, 0.08);
+  --radius: 24px;
+  --container: 1180px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--surface); color: var(--ink);
+  font-family: "Heebo", system-ui, sans-serif; line-height: 1.68;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+.container { width: min(var(--container), calc(100% - 2rem)); margin-inline: auto; }
+.topbar { background: var(--navy); color: rgba(255,255,255,.85); font-size: .95rem; }
+.topbar-inner, .header-inner, .hero-grid, .notary-grid, .about-grid, .contact-grid, .footer-grid, .cta-box, .advantages-grid { display: grid; gap: 1.5rem; }
+.topbar-inner { grid-template-columns: 1.3fr 1fr; align-items: center; padding: .8rem 0; }
+.topbar-links { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.topbar-links:last-child { justify-content: flex-start; }
+.separator { width: 1px; height: 14px; background: rgba(255,255,255,.18); }
+.site-header {
+  position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.92);
+  backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+}
+.header-inner { grid-template-columns: auto 1fr auto; align-items: center; padding: 1rem 0; }
+.brand-stack { display: grid; }
+.brand-stack strong { font-size: 1.2rem; font-family: "David Libre", serif; }
+.brand-stack small { color: var(--ink-soft); }
+.main-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.35rem; font-weight: 500; }
+.main-nav a { position: relative; }
+.main-nav a::after {
+  content: ""; position: absolute; inset-inline: 0; bottom: -6px; height: 2px;
+  background: var(--gold); transform: scaleX(0); transition: transform .22s ease;
+}
+.main-nav a:hover::after { transform: scaleX(1); }
+.menu-toggle { display: none; border: 0; background: transparent; padding: 0; }
+.menu-toggle span { display: block; width: 28px; height: 2px; margin: 6px 0; background: var(--ink); }
+.hero {
+  background:
+    radial-gradient(circle at top left, rgba(185,150,97,.16), transparent 34%),
+    linear-gradient(135deg, #fbfaf7, #f0e8db 60%, #e7dccb);
+}
+.hero-grid { grid-template-columns: 1.1fr .9fr; align-items: center; min-height: 88vh; padding: 4.5rem 0 5rem; }
+.eyebrow, .section-kicker { color: var(--gold-deep); font-weight: 700; margin: 0 0 .75rem; }
+.hero h1, .section-heading h2, .about-panel h2, .contact-card h2, .cta-box h2, .notary-grid h2 {
+  font-family: "David Libre", Georgia, serif; line-height: 1.13; margin: 0;
+}
+.hero h1 { font-size: clamp(2.7rem, 5vw, 4.9rem); max-width: 13ch; }
+.hero-text, .section-heading p, .about-panel p, .notary-grid p, .quick-card p, .service-card p, .adv-card p, .testimonial-card p, .contact-card p, .hero-card-content p {
+  color: var(--ink-soft);
+}
+.hero-text { font-size: 1.12rem; max-width: 58ch; margin: 1.3rem 0 1.8rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .9rem; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 52px;
+  padding: 0 1.35rem; border-radius: 999px; font-weight: 700; border: 1px solid transparent;
+  transition: .2s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--navy); color: #fff; }
+.btn-secondary { background: rgba(255,255,255,.8); border-color: rgba(23,37,53,.16); }
+.btn-gold { background: var(--gold); color: #fff; }
+.btn-outline-light { background: transparent; border-color: rgba(255,255,255,.28); color: #fff; }
+.btn-full { width: 100%; }
+.hero-card, .quick-card, .service-card, .adv-card, .credentials-card, .contact-card, .contact-form, .cta-box, .notary-card, .testimonial-card {
+  border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--line);
+}
+.hero-card { background: rgba(255,255,255,.78); overflow: hidden; }
+.portrait-frame { padding: 1rem 1rem 0; }
+.portrait-frame img { width: 100%; aspect-ratio: 4/4.4; object-fit: cover; border-radius: 18px; }
+.hero-card-content { padding: 1.5rem; }
+.stats { display: grid; grid-template-columns: repeat(3,1fr); gap: .8rem; margin-top: 1.2rem; }
+.stats div { background: rgba(15,27,44,.05); border-radius: 16px; padding: 1rem; text-align: center; }
+.stats strong { display: block; font-size: 1.3rem; }
+.stats span { color: var(--ink-soft); font-size: .92rem; }
+.section { padding: 5.4rem 0; }
+.section-soft { background: var(--surface-soft); }
+.section-dark { background: linear-gradient(135deg, #0e1827, #13243b 60%, #1b3050); color: #fff; }
+.quick-section { background: #fff; }
+.section-heading { max-width: 760px; margin-bottom: 2rem; }
+.centered { text-align: center; margin-inline: auto; }
+.quick-grid, .legal-grid, .testimonials-grid, .advantage-cards { display: grid; gap: 1.25rem; }
+.quick-grid { grid-template-columns: repeat(4,1fr); }
+.legal-grid { grid-template-columns: repeat(3,1fr); }
+.advantage-cards { grid-template-columns: repeat(3,1fr); }
+.testimonials-grid { grid-template-columns: repeat(3,1fr); }
+.quick-card, .service-card, .adv-card, .credentials-card, .notary-card, .contact-card, .contact-form { background: var(--surface); padding: 1.5rem; }
+.quick-card { background: linear-gradient(180deg, #fff, #fcfaf6); }
+.notary-grid, .about-grid, .contact-grid { grid-template-columns: 1fr 1fr; align-items: start; }
+.chips { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1rem 0 1.2rem; }
+.chips span { padding: .55rem .9rem; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); }
+.section-dark .notary-card {
+  background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.14); color: #fff;
+}
+.section-dark .notary-card p, .section-dark .notary-card h3, .section-dark .notary-grid p, .section-dark .notary-grid h2 { color: #fff; }
+.advantages-grid { grid-template-columns: .8fr 1.2fr; align-items: start; }
+.about-panel, .section-heading { padding-top: .2rem; }
+.credentials-card ul { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .7rem; }
+.credentials-card li { position: relative; padding-inline-start: 1.5rem; }
+.credentials-card li::before { content: "•"; color: var(--gold); position: absolute; inset-inline-start: 0; font-size: 1.35rem; line-height: 1; }
+.testimonials-section { background: #f7f4ee; }
+.testimonial-card { background: #fff; padding: 1.5rem; }
+.testimonial-card footer { margin-top: 1rem; font-weight: 700; color: var(--ink-soft); }
+.cta-section { background: linear-gradient(135deg, rgba(15,27,44,.97), rgba(36,58,87,.95)); color: #fff; }
+.cta-box { grid-template-columns: 1.2fr auto; align-items: center; padding: 2rem; background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.1); }
+.contact-list { display: grid; gap: 1rem; margin-top: 1.3rem; }
+.contact-list strong, .footer-contact span, .footer-contact a { display: block; }
+.contact-form { display: grid; gap: 1rem; }
+.contact-form label { display: grid; gap: .45rem; font-weight: 500; }
+input, textarea {
+  width: 100%; border: 1px solid rgba(23,37,53,.14); border-radius: 14px; padding: .95rem 1rem;
+  font: inherit; background: #fff;
+}
+.site-footer { background: #0b1420; color: rgba(255,255,255,.88); padding: 3rem 0 1rem; }
+.footer-grid { grid-template-columns: 1.3fr 1fr 1fr; }
+.footer-nav { display: grid; gap: .45rem; }
+.mobile-cta {
+  position: fixed; inset-inline: 0; bottom: 0; z-index: 80; display: none;
+  grid-template-columns: 1fr 1fr; background: rgba(11,20,32,.96);
+}
+.mobile-cta a { color: #fff; text-align: center; padding: .95rem 1rem; font-weight: 700; }
+.mobile-cta a + a { border-inline-start: 1px solid rgba(255,255,255,.14); }
+@media (max-width: 1080px) {
+  .quick-grid, .legal-grid, .testimonials-grid { grid-template-columns: repeat(2,1fr); }
+  .hero-grid, .notary-grid, .about-grid, .contact-grid, .footer-grid, .cta-box, .advantages-grid, .advantage-cards { grid-template-columns: 1fr; }
+}
+@media (max-width: 820px) {
+  .topbar { display: none; }
+  .header-inner { grid-template-columns: auto auto; justify-content: space-between; }
+  .menu-toggle { display: inline-block; cursor: pointer; }
+  .main-nav {
+    position: absolute; top: 100%; inset-inline: 0; display: none; flex-direction: column; gap: 1rem;
+    background: #fff; padding: 1rem; border-bottom: 1px solid var(--line); box-shadow: var(--shadow);
+  }
+  .main-nav.open { display: flex; }
+  .hero-grid { min-height: auto; padding: 3rem 0 4rem; }
+  .quick-grid, .legal-grid, .testimonials-grid, .advantage-cards { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr; }
+  .section { padding: 4.1rem 0; }
+  .mobile-cta { display: grid; }
+  body { padding-bottom: 58px; }
+}
